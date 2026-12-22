@@ -18,6 +18,6 @@ iPhone 向けの最小 HLS プレイヤー。
 ローカルで確認する場合:
 
 ```sh
-xcodebuild -project hls.xcodeproj -target hls -configuration Release -sdk iphoneos \
+xcodebuild -project hls.xcodeproj -scheme hls -configuration Release -sdk iphoneos \
   -derivedDataPath .build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
 ```

@@ -15,7 +15,7 @@ jobs:
         run: |
           xcodebuild \
             -project hls.xcodeproj \
-            -target hls \
+            -scheme hls \
             -configuration Release \
             -sdk iphoneos \
             -derivedDataPath .build \
