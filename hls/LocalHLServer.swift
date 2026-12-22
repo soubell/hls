@@ -3,7 +3,7 @@ import GCDWebServer
 
 /// Serves the app's Documents directory over loopback HTTP so AVPlayer can
 /// resolve relative HLS segments (same approach as GCDWebServer / WLM3U).
-final class LocalHLServer {
+final class LocalHLServer: ObservableObject {
     private let server = GCDWebServer()
     let documentsDirectory: URL
     private(set) var port: UInt16 = 0
