@@ -10,6 +10,8 @@
 		A10000000000000000000014 /* hlsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000010 /* hlsApp.swift */; };
 		A10000000000000000000015 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000011 /* ContentView.swift */; };
 		A10000000000000000000016 /* PlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000012 /* PlayerView.swift */; };
+		A1000000000000000000001B /* LocalHLServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000001A /* LocalHLServer.swift */; };
+		A10000000000000000000019 /* GCDWebServer in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000018 /* GCDWebServer */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -18,6 +20,7 @@
 		A10000000000000000000011 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		A10000000000000000000012 /* PlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerView.swift; sourceTree = "<group>"; };
 		A10000000000000000000013 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A1000000000000000000001A /* LocalHLServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalHLServer.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -25,6 +28,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A10000000000000000000019 /* GCDWebServer in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -54,6 +58,7 @@
 				A10000000000000000000011 /* ContentView.swift */,
 				A10000000000000000000012 /* PlayerView.swift */,
 				A10000000000000000000013 /* Info.plist */,
+				A1000000000000000000001A /* LocalHLServer.swift */,
 			);
 			path = hls;
 			sourceTree = "<group>";
@@ -72,6 +77,9 @@
 			buildRules = (
 			);
 			dependencies = (
+			);
+			packageProductDependencies = (
+				A10000000000000000000018 /* GCDWebServer */,
 			);
 			name = hls;
 			productName = hls;
@@ -105,6 +113,9 @@
 			productRefGroup = A10000000000000000000003 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
+			packageReferences = (
+				A10000000000000000000017 /* XCRemoteSwiftPackageReference "GCDWebServer" */,
+			);
 			targets = (
 				A10000000000000000000005 /* hls */,
 			);
@@ -129,10 +140,30 @@
 				A10000000000000000000014 /* hlsApp.swift in Sources */,
 				A10000000000000000000015 /* ContentView.swift in Sources */,
 				A10000000000000000000016 /* PlayerView.swift in Sources */,
+				A1000000000000000000001B /* LocalHLServer.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		A10000000000000000000017 /* XCRemoteSwiftPackageReference "GCDWebServer" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/yene/GCDWebServer";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 3.5.7;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A10000000000000000000018 /* GCDWebServer */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A10000000000000000000017 /* XCRemoteSwiftPackageReference "GCDWebServer" */;
+			productName = GCDWebServer;
+		};
+/* End XCSwiftPackageProductDependency section */
 
 /* Begin XCBuildConfiguration section */
 		A10000000000000000000009 /* Debug */ = {

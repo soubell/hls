@@ -2,12 +2,14 @@ import SwiftUI
 import UIKit
 
 private struct Playlist: Identifiable {
-    let url: URL
-    var id: URL { url }
-    var name: String { url.lastPathComponent }
+    let fileURL: URL
+    let streamURL: URL
+    var id: URL { fileURL }
+    var name: String { fileURL.lastPathComponent }
 }
 
 struct ContentView: View {
+    @EnvironmentObject private var server: LocalHLServer
     @State private var items: [Playlist] = []
     @State private var selected: Playlist?
 
@@ -29,7 +31,7 @@ struct ContentView: View {
                             .foregroundStyle(.secondary)
                         Text("m3u8 がありません")
                             .font(.headline)
-                        Text("Files からこのアプリの Documents に\n.m3u8 / .m3u を入れてください")
+                        Text("Files からこのアプリの Documents に\n.m3u8 とセグメントを入れてください")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                             .multilineTextAlignment(.center)
@@ -38,13 +40,16 @@ struct ContentView: View {
                 }
             }
             .navigationTitle("hls")
-            .onAppear(perform: reload)
+            .onAppear {
+                server.start()
+                reload()
+            }
             .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
                 reload()
             }
             .fullScreenCover(item: $selected) { item in
                 ZStack(alignment: .topLeading) {
-                    PlayerView(url: item.url)
+                    PlayerView(url: item.streamURL)
                     Button("閉じる") {
                         selected = nil
                     }
@@ -57,15 +62,17 @@ struct ContentView: View {
     }
 
     private func reload() {
-        let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
         let files = (try? FileManager.default.contentsOfDirectory(
-            at: documents,
+            at: server.documentsDirectory,
             includingPropertiesForKeys: nil,
             options: [.skipsHiddenFiles]
         )) ?? []
         items = files
             .filter { ["m3u8", "m3u"].contains($0.pathExtension.lowercased()) }
             .sorted { $0.lastPathComponent.localizedCaseInsensitiveCompare($1.lastPathComponent) == .orderedAscending }
-            .map { Playlist(url: $0) }
+            .compactMap { file in
+                guard let stream = server.streamURL(for: file) else { return nil }
+                return Playlist(fileURL: file, streamURL: stream)
+            }
     }
 }
